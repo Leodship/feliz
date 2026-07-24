@@ -1,0 +1,1675 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Fé Liz Acessórios — Semijoias, Makes e Acessórios em Turmalina/MG</title>
+<link rel="icon" href="simbolo-feliz.png">
+<meta name="description" content="Fé Liz Acessórios: semijoias, maquiagem e acessórios em Turmalina/MG. Você entra linda e sai MARAVILHOSA! Compre pelo WhatsApp.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400;0,600;0,700;0,900;1,400&family=Lato:wght@300;400;700;900&display=swap" rel="stylesheet">
+<style>
+  /* ===== VARIÁVEIS DE MARCA ===== */
+  :root {
+    --vinho: #6B0F1A;
+    --vinho-claro: #8a1626;
+    --dourado: #C9A84C;
+    --dourado-claro: #e3c876;
+    --creme: #FDF8F0;
+    --texto-escuro: #2c2c2c;
+    --texto-claro: #ffffff;
+    --rodape: #1a1a1a;
+    --whatsapp: #25D366;
+    --fundo: #FDF8F0;
+    --fundo-card: #ffffff;
+    --texto: #2c2c2c;
+    --texto-suave: #6b6b6b;
+    --sombra: 0 10px 30px rgba(107, 15, 26, 0.12);
+    --transicao: 0.35s cubic-bezier(0.25, 0.46, 0.45, 0.94);
+  }
+
+  /* ===== MODO ESCURO ===== */
+  body.escuro {
+    --fundo: #1a0d10;
+    --fundo-card: #2a151a;
+    --creme: #1a0d10;
+    --texto: #f0e6e0;
+    --texto-escuro: #f0e6e0;
+    --texto-suave: #b9a8a2;
+  }
+  body.escuro .sobre,
+  body.escuro .vitrine,
+  body.escuro .depoimentos,
+  body.escuro .faq,
+  body.escuro .galeria,
+  body.escuro .newsletter { background: var(--fundo); }
+  body.escuro .categorias { background: linear-gradient(180deg, #251015 0%, var(--fundo) 100%); }
+  body.escuro .diferencial,
+  body.escuro .card-categoria,
+  body.escuro .card-produto,
+  body.escuro .card-depoimento,
+  body.escuro .faq-item,
+  body.escuro .quiz-box { background: var(--fundo-card); }
+  body.escuro .card-categoria p,
+  body.escuro .card-produto p,
+  body.escuro .diferencial p { color: var(--texto-suave); }
+
+  /* ===== RESET ===== */
+  * { margin: 0; padding: 0; box-sizing: border-box; }
+  html { scroll-behavior: smooth; scroll-padding-top: 128px; }
+  body {
+    font-family: 'Lato', sans-serif;
+    color: var(--texto);
+    background: var(--fundo);
+    line-height: 1.6;
+    overflow-x: hidden;
+    transition: background 0.4s ease, color 0.4s ease;
+  }
+  h1, h2, h3, h4 { font-family: 'Playfair Display', serif; line-height: 1.2; }
+  a { text-decoration: none; color: inherit; }
+  img { max-width: 100%; display: block; }
+  ul { list-style: none; }
+
+  .container { width: 90%; max-width: 1200px; margin: 0 auto; }
+  section { padding: 90px 0; position: relative; }
+
+  /* ===== TELA DE CARREGAMENTO ===== */
+  .loader {
+    position: fixed;
+    inset: 0;
+    background: linear-gradient(160deg, var(--vinho) 0%, #4a0a12 100%);
+    z-index: 3000;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    gap: 18px;
+    transition: opacity 0.6s ease, visibility 0.6s ease;
+  }
+  .loader.sumiu { opacity: 0; visibility: hidden; }
+  .loader-brasao {
+    font-size: 4.5rem;
+    animation: girarBrasao 1.4s ease-in-out infinite;
+  }
+  .loader-nome {
+    font-family: 'Playfair Display', serif;
+    color: var(--dourado);
+    font-size: 1.6rem;
+    letter-spacing: 2px;
+  }
+  .loader-barra {
+    width: 160px; height: 4px;
+    background: rgba(201,168,76,0.25);
+    border-radius: 4px;
+    overflow: hidden;
+  }
+  .loader-barra::after {
+    content: "";
+    display: block;
+    width: 40%; height: 100%;
+    background: var(--dourado);
+    border-radius: 4px;
+    animation: carregando 1.2s ease-in-out infinite;
+  }
+  @keyframes girarBrasao {
+    0%, 100% { transform: scale(1) rotate(0); }
+    50% { transform: scale(1.15) rotate(8deg); }
+  }
+  @keyframes carregando {
+    0% { transform: translateX(-100%); }
+    100% { transform: translateX(350%); }
+  }
+
+  /* ===== BOTÕES ===== */
+  .btn {
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    padding: 16px 36px;
+    border-radius: 50px;
+    font-family: 'Lato', sans-serif;
+    font-weight: 700;
+    font-size: 1rem;
+    cursor: pointer;
+    border: none;
+    transition: var(--transicao);
+    text-align: center;
+    letter-spacing: 0.3px;
+  }
+  .btn-dourado {
+    background: linear-gradient(135deg, var(--dourado) 0%, var(--dourado-claro) 100%);
+    color: var(--vinho);
+    box-shadow: 0 8px 20px rgba(201, 168, 76, 0.4);
+  }
+  .btn-dourado:hover {
+    transform: translateY(-4px) scale(1.03);
+    box-shadow: 0 14px 30px rgba(201, 168, 76, 0.55);
+  }
+  .btn-outline {
+    background: transparent;
+    color: var(--dourado);
+    border: 2px solid var(--dourado);
+  }
+  .btn-outline:hover {
+    background: var(--dourado);
+    color: var(--vinho);
+    transform: translateY(-4px);
+  }
+  .btn-grande { padding: 20px 50px; font-size: 1.15rem; }
+
+  /* ===== TÍTULOS DE SEÇÃO ===== */
+  .titulo-secao {
+    font-size: clamp(2rem, 5vw, 3rem);
+    text-align: center;
+    margin-bottom: 16px;
+    color: var(--vinho);
+  }
+  body.escuro .titulo-secao { color: var(--dourado); }
+  .subtitulo-secao {
+    text-align: center;
+    font-size: 1.1rem;
+    margin-bottom: 50px;
+    color: var(--texto-suave);
+    max-width: 600px;
+    margin-left: auto;
+    margin-right: auto;
+  }
+  .ornamento {
+    width: 80px;
+    height: 3px;
+    background: linear-gradient(90deg, transparent, var(--dourado), transparent);
+    margin: 0 auto 30px;
+    position: relative;
+  }
+  .ornamento::after {
+    content: "";
+    position: absolute;
+    top: 50%;
+    left: 50%;
+    transform: translate(-50%, -50%);
+    width: 22px;
+    height: 30px;
+    background: url("simbolo-feliz.png") center / contain no-repeat;
+  }
+
+  /* ===== TOPO FIXO (PROMO + NAVBAR) ===== */
+  .topo-fixo {
+    position: fixed;
+    top: 0; left: 0; width: 100%;
+    z-index: 1000;
+  }
+  .promo-bar {
+    background: linear-gradient(90deg, var(--dourado) 0%, var(--dourado-claro) 50%, var(--dourado) 100%);
+    color: var(--vinho);
+    text-align: center;
+    font-weight: 700;
+    font-size: 0.92rem;
+    position: relative;
+    overflow: hidden;
+    min-height: 40px;
+  }
+  .promo-bar .promo-item {
+    position: absolute;
+    left: 0; right: 0;
+    top: 50%;
+    transform: translateY(-50%);
+    padding: 0 16px;
+    line-height: 1.25;
+    opacity: 0;
+    transition: opacity 0.6s ease;
+  }
+  .promo-bar .promo-item.ativo { opacity: 1; }
+
+  /* ===== NAVBAR ===== */
+  .navbar {
+    background: rgba(107, 15, 26, 0.97);
+    backdrop-filter: blur(10px);
+    box-shadow: 0 2px 20px rgba(0,0,0,0.2);
+  }
+  .navbar .container {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    padding: 14px 0;
+    width: 92%;
+  }
+  .nav-logo {
+    font-family: 'Playfair Display', serif;
+    font-weight: 700;
+    font-size: 1.4rem;
+    color: var(--dourado);
+    display: flex;
+    align-items: center;
+    gap: 4px;
+  }
+  .nav-logo span { color: var(--texto-claro); }
+  .nav-direita { display: flex; align-items: center; gap: 22px; }
+  .nav-links {
+    display: flex;
+    gap: 26px;
+    align-items: center;
+  }
+  .nav-links a {
+    color: var(--texto-claro);
+    font-weight: 400;
+    font-size: 0.95rem;
+    position: relative;
+    transition: var(--transicao);
+  }
+  .nav-links a::after {
+    content: "";
+    position: absolute;
+    bottom: -6px; left: 0;
+    width: 0; height: 2px;
+    background: var(--dourado);
+    transition: var(--transicao);
+  }
+  .nav-links a:hover { color: var(--dourado); }
+  .nav-links a:hover::after { width: 100%; }
+  .modo-toggle {
+    background: rgba(201,168,76,0.15);
+    border: 1px solid var(--dourado);
+    color: var(--dourado);
+    width: 40px; height: 40px;
+    border-radius: 50%;
+    cursor: pointer;
+    font-size: 1.1rem;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    transition: var(--transicao);
+    flex-shrink: 0;
+  }
+  .modo-toggle:hover { background: var(--dourado); transform: rotate(20deg); }
+  .menu-toggle {
+    display: none;
+    flex-direction: column;
+    gap: 5px;
+    cursor: pointer;
+    background: none;
+    border: none;
+    padding: 6px;
+  }
+  .menu-toggle span {
+    width: 26px; height: 3px;
+    background: var(--dourado);
+    border-radius: 3px;
+    transition: var(--transicao);
+  }
+
+  /* ===== HERO ===== */
+  .hero {
+    min-height: 100vh;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    text-align: center;
+    padding: 160px 0 90px;
+    background:
+      radial-gradient(circle at 20% 20%, rgba(201,168,76,0.15) 0%, transparent 40%),
+      radial-gradient(circle at 80% 80%, rgba(201,168,76,0.12) 0%, transparent 40%),
+      linear-gradient(160deg, var(--vinho) 0%, #4a0a12 100%);
+    position: relative;
+    overflow: hidden;
+  }
+  #particulas {
+    position: absolute;
+    inset: 0;
+    z-index: 1;
+    pointer-events: none;
+  }
+  .hero::before, .hero::after {
+    content: "";
+    position: absolute;
+    width: 280px;
+    height: 380px;
+    background: url("simbolo-feliz.png") center / contain no-repeat;
+    opacity: 0.06;
+    z-index: 0;
+  }
+  .hero::before { top: -40px; left: -60px; }
+  .hero::after { bottom: -60px; right: -40px; }
+  .hero-conteudo { position: relative; z-index: 2; max-width: 820px; }
+  .hero-logo {
+    font-size: clamp(2.5rem, 8vw, 4.5rem);
+    color: var(--dourado);
+    margin-bottom: 10px;
+    font-weight: 900;
+    letter-spacing: 1px;
+  }
+  .hero-logo span { color: var(--texto-claro); }
+  .hero-slogan {
+    font-family: 'Playfair Display', serif;
+    font-style: italic;
+    font-size: clamp(1.4rem, 4vw, 2.2rem);
+    color: var(--dourado-claro);
+    margin-bottom: 20px;
+    font-weight: 600;
+  }
+  .hero-sub {
+    color: rgba(255,255,255,0.9);
+    font-size: clamp(1rem, 2.5vw, 1.25rem);
+    margin-bottom: 30px;
+    font-weight: 300;
+  }
+  .hero-selos {
+    display: flex;
+    gap: 14px;
+    justify-content: center;
+    flex-wrap: wrap;
+    margin-bottom: 36px;
+  }
+  .selo {
+    background: rgba(255,255,255,0.08);
+    border: 1px solid rgba(201,168,76,0.4);
+    border-radius: 50px;
+    padding: 8px 18px;
+    color: var(--dourado-claro);
+    font-size: 0.9rem;
+    font-weight: 700;
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+    backdrop-filter: blur(4px);
+  }
+  .hero-botoes {
+    display: flex;
+    gap: 18px;
+    justify-content: center;
+    flex-wrap: wrap;
+  }
+  .scroll-indicador {
+    position: absolute;
+    bottom: 24px; left: 50%;
+    transform: translateX(-50%);
+    color: var(--dourado);
+    font-size: 1.5rem;
+    animation: bounce 2s infinite;
+    z-index: 2;
+  }
+  @keyframes bounce {
+    0%, 20%, 50%, 80%, 100% { transform: translateX(-50%) translateY(0); }
+    40% { transform: translateX(-50%) translateY(-12px); }
+    60% { transform: translateX(-50%) translateY(-6px); }
+  }
+
+  /* ===== SOBRE ===== */
+  .sobre { background: var(--fundo); }
+  .sobre-texto {
+    max-width: 760px;
+    margin: 0 auto 50px;
+    text-align: center;
+    font-size: 1.12rem;
+    color: var(--texto-suave);
+  }
+  .diferenciais {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 30px;
+  }
+  .diferencial {
+    text-align: center;
+    padding: 30px 20px;
+    background: var(--fundo-card);
+    border-radius: 16px;
+    box-shadow: var(--sombra);
+    transition: var(--transicao);
+    border-bottom: 3px solid var(--dourado);
+  }
+  .diferencial:hover { transform: translateY(-8px); }
+  .diferencial .icone { font-size: 2.8rem; margin-bottom: 12px; }
+  .diferencial h4 { color: var(--vinho); font-size: 1.2rem; }
+  body.escuro .diferencial h4 { color: var(--dourado); }
+
+  /* ===== CATEGORIAS ===== */
+  .categorias { background: linear-gradient(180deg, #fff 0%, var(--creme) 100%); }
+  .grid-categorias {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 28px;
+  }
+  .card-categoria {
+    background: var(--fundo-card);
+    border-radius: 18px;
+    padding: 40px 28px;
+    text-align: center;
+    box-shadow: var(--sombra);
+    transition: var(--transicao);
+    cursor: default;
+    position: relative;
+    overflow: hidden;
+    border: 1px solid rgba(201,168,76,0.2);
+  }
+  .card-categoria::before {
+    content: "";
+    position: absolute;
+    top: 0; left: 0; width: 100%; height: 4px;
+    background: linear-gradient(90deg, var(--dourado), var(--dourado-claro));
+    transform: scaleX(0);
+    transform-origin: left;
+    transition: var(--transicao);
+  }
+  .card-categoria:hover { transform: translateY(-10px); box-shadow: 0 20px 40px rgba(107,15,26,0.18); }
+  .card-categoria:hover::before { transform: scaleX(1); }
+  .card-categoria .emoji {
+    font-size: 3.2rem;
+    margin-bottom: 16px;
+    display: inline-block;
+    transition: var(--transicao);
+  }
+  .card-categoria:hover .emoji { transform: scale(1.15) rotate(-5deg); }
+  .card-categoria h3 { color: var(--vinho); font-size: 1.4rem; margin-bottom: 10px; }
+  body.escuro .card-categoria h3 { color: var(--dourado); }
+  .card-categoria p { color: var(--texto-suave); font-size: 0.98rem; }
+
+  /* ===== PEÇA DO MÊS ===== */
+  .peca-mes {
+    background:
+      radial-gradient(circle at 85% 15%, rgba(201,168,76,0.15) 0%, transparent 45%),
+      linear-gradient(135deg, var(--vinho) 0%, #4a0a12 100%);
+    color: var(--texto-claro);
+  }
+  .peca-mes-grid {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 50px;
+    align-items: center;
+  }
+  .peca-mes-foto {
+    height: 400px;
+    border-radius: 22px;
+    background: linear-gradient(135deg, var(--dourado) 0%, var(--dourado-claro) 50%, #d4b860 100%);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    color: var(--vinho);
+    font-family: 'Playfair Display', serif;
+    font-style: italic;
+    font-size: 1.3rem;
+    box-shadow: 0 20px 50px rgba(0,0,0,0.4);
+    position: relative;
+    overflow: hidden;
+  }
+  .peca-mes-foto::after { content: ""; position: absolute; top: 50%; left: 50%; transform: translate(-50%,-50%); width: 150px; height: 205px; background: url("simbolo-feliz.png") center / contain no-repeat; opacity: 0.18; }
+  .peca-mes-selo {
+    display: inline-block;
+    background: var(--dourado);
+    color: var(--vinho);
+    font-weight: 700;
+    padding: 6px 18px;
+    border-radius: 50px;
+    font-size: 0.85rem;
+    letter-spacing: 1px;
+    text-transform: uppercase;
+    margin-bottom: 16px;
+  }
+  .peca-mes h2 { color: var(--dourado); font-size: clamp(1.8rem, 4vw, 2.6rem); margin-bottom: 14px; }
+  .peca-mes p { color: rgba(255,255,255,0.9); font-size: 1.1rem; margin-bottom: 24px; font-weight: 300; }
+  .cupom {
+    border: 2px dashed var(--dourado);
+    border-radius: 14px;
+    padding: 16px 20px;
+    margin-bottom: 26px;
+    display: inline-block;
+  }
+  .cupom span { display: block; font-size: 0.8rem; color: rgba(255,255,255,0.7); letter-spacing: 1px; }
+  .cupom strong { font-size: 1.6rem; color: var(--dourado); letter-spacing: 3px; font-family: 'Playfair Display', serif; }
+  .cupom-timer {
+    margin-bottom: 26px;
+    color: var(--dourado-claro);
+    font-weight: 700;
+    font-size: 1.05rem;
+  }
+  .cupom-timer span {
+    font-family: 'Lato', sans-serif;
+    background: rgba(0,0,0,0.25);
+    padding: 4px 12px;
+    border-radius: 8px;
+    letter-spacing: 1px;
+    color: #fff;
+  }
+
+  /* ===== VITRINE ===== */
+  .vitrine { background: var(--fundo); }
+  .grid-produtos {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 30px;
+  }
+  .card-produto {
+    background: var(--fundo-card);
+    border-radius: 18px;
+    overflow: hidden;
+    box-shadow: var(--sombra);
+    transition: var(--transicao);
+  }
+  .card-produto:hover { transform: translateY(-8px); box-shadow: 0 20px 45px rgba(107,15,26,0.2); }
+  .produto-foto {
+    height: 260px;
+    background: linear-gradient(135deg, var(--dourado) 0%, var(--dourado-claro) 50%, #d4b860 100%);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    color: var(--vinho);
+    font-family: 'Playfair Display', serif;
+    font-style: italic;
+    font-size: 1.2rem;
+    position: relative;
+    overflow: hidden;
+  }
+  .produto-foto::after {
+    content: "";
+    position: absolute;
+    top: 50%; left: 50%;
+    transform: translate(-50%,-50%);
+    width: 90px; height: 123px;
+    background: url("simbolo-feliz.png") center / contain no-repeat;
+    opacity: 0.18;
+  }
+  .produto-tag {
+    position: absolute;
+    top: 14px; left: 14px;
+    background: var(--vinho);
+    color: #fff;
+    font-family: 'Lato', sans-serif;
+    font-weight: 700;
+    font-size: 0.78rem;
+    padding: 5px 14px;
+    border-radius: 50px;
+    letter-spacing: 0.5px;
+    z-index: 2;
+    box-shadow: 0 4px 12px rgba(0,0,0,0.25);
+  }
+  .produto-tag.vermelho { background: #c0392b; }
+  .produto-tag.verde { background: #1e7a4d; }
+  .produto-info { padding: 24px; text-align: center; }
+  .produto-info h3 { color: var(--vinho); font-size: 1.3rem; margin-bottom: 16px; }
+  body.escuro .produto-info h3 { color: var(--dourado); }
+  .card-produto .btn { width: 100%; justify-content: center; }
+
+  /* ===== GALERIA INSTAGRAM ===== */
+  .galeria { background: var(--fundo); }
+  .grid-galeria {
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    gap: 14px;
+  }
+  .foto-insta {
+    aspect-ratio: 1;
+    border-radius: 14px;
+    background: linear-gradient(135deg, var(--vinho) 0%, var(--vinho-claro) 100%);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    color: var(--dourado);
+    position: relative;
+    overflow: hidden;
+    cursor: pointer;
+    transition: var(--transicao);
+  }
+  .foto-insta::before { content: "📷"; font-size: 2rem; opacity: 0.6; }
+  .foto-insta::after {
+    content: "Ver no Insta";
+    position: absolute;
+    inset: 0;
+    background: rgba(107,15,26,0.85);
+    color: var(--dourado);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-family: 'Lato', sans-serif;
+    font-weight: 700;
+    font-size: 0.9rem;
+    opacity: 0;
+    transition: var(--transicao);
+  }
+  .foto-insta:hover { transform: scale(1.04); }
+  .foto-insta:hover::after { opacity: 1; }
+  .galeria-cta { text-align: center; margin-top: 40px; }
+
+  /* ===== QUIZ ===== */
+  .quiz {
+    background: linear-gradient(180deg, var(--creme) 0%, #fff 100%);
+  }
+  body.escuro .quiz { background: linear-gradient(180deg, var(--fundo) 0%, #251015 100%); }
+  .quiz-box {
+    max-width: 640px;
+    margin: 0 auto;
+    background: var(--fundo-card);
+    border-radius: 22px;
+    box-shadow: var(--sombra);
+    padding: 50px 40px;
+    text-align: center;
+    border-top: 5px solid var(--dourado);
+  }
+  .quiz-pergunta h3 {
+    color: var(--vinho);
+    font-size: 1.5rem;
+    margin-bottom: 28px;
+  }
+  body.escuro .quiz-pergunta h3 { color: var(--dourado); }
+  .quiz-opcoes { display: flex; flex-direction: column; gap: 14px; }
+  .quiz-opcao {
+    background: rgba(201,168,76,0.1);
+    border: 2px solid rgba(201,168,76,0.3);
+    border-radius: 14px;
+    padding: 16px 22px;
+    cursor: pointer;
+    font-family: 'Lato', sans-serif;
+    font-size: 1.05rem;
+    color: var(--texto);
+    font-weight: 700;
+    transition: var(--transicao);
+  }
+  .quiz-opcao:hover { background: var(--dourado); color: var(--vinho); transform: translateX(6px); border-color: var(--dourado); }
+  .quiz-progresso { color: var(--texto-suave); font-size: 0.9rem; margin-bottom: 14px; font-weight: 700; letter-spacing: 1px; }
+  .quiz-resultado { display: none; }
+  .quiz-resultado .emoji-result { font-size: 4rem; margin-bottom: 10px; }
+  .quiz-resultado h3 { color: var(--vinho); font-size: 1.9rem; margin-bottom: 12px; }
+  body.escuro .quiz-resultado h3 { color: var(--dourado); }
+  .quiz-resultado p { color: var(--texto-suave); margin-bottom: 26px; font-size: 1.1rem; }
+  .quiz-refazer {
+    background: none;
+    border: none;
+    color: var(--texto-suave);
+    text-decoration: underline;
+    cursor: pointer;
+    margin-top: 18px;
+    font-family: 'Lato', sans-serif;
+    font-size: 0.9rem;
+  }
+
+  /* ===== DEPOIMENTOS ===== */
+  .depoimentos { background: var(--fundo); }
+  .grid-depoimentos {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 30px;
+    margin-bottom: 50px;
+  }
+  .card-depoimento {
+    background: var(--fundo-card);
+    border-radius: 18px;
+    padding: 36px 30px;
+    box-shadow: var(--sombra);
+    transition: var(--transicao);
+    position: relative;
+    border-top: 4px solid var(--dourado);
+  }
+  .card-depoimento:hover { transform: translateY(-6px); }
+  .card-depoimento .aspas {
+    font-family: 'Playfair Display', serif;
+    font-size: 4rem;
+    color: rgba(201,168,76,0.25);
+    line-height: 0.5;
+    position: absolute;
+    top: 24px; right: 24px;
+  }
+  .estrelas { font-size: 1.1rem; margin-bottom: 16px; letter-spacing: 2px; }
+  .card-depoimento p { font-style: italic; color: var(--texto-suave); margin-bottom: 20px; }
+  .card-depoimento .cliente {
+    font-weight: 700;
+    color: var(--vinho);
+    font-family: 'Playfair Display', serif;
+    font-style: normal;
+  }
+  body.escuro .card-depoimento .cliente { color: var(--dourado); }
+  .contador {
+    text-align: center;
+    font-family: 'Playfair Display', serif;
+    font-size: 1.4rem;
+    color: var(--vinho);
+    font-weight: 600;
+    padding: 24px;
+    background: linear-gradient(135deg, rgba(201,168,76,0.12), rgba(201,168,76,0.05));
+    border-radius: 16px;
+    border: 1px dashed var(--dourado);
+  }
+  body.escuro .contador { color: var(--dourado); }
+
+  /* ===== CUIDADOS ===== */
+  .cuidados { background: linear-gradient(180deg, #fff 0%, var(--creme) 100%); }
+  body.escuro .cuidados { background: linear-gradient(180deg, #251015 0%, var(--fundo) 100%); }
+  .grid-cuidados {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 28px;
+  }
+  .card-cuidado {
+    background: var(--fundo-card);
+    border-radius: 18px;
+    padding: 36px 28px;
+    text-align: center;
+    box-shadow: var(--sombra);
+    transition: var(--transicao);
+    border-left: 4px solid var(--dourado);
+  }
+  .card-cuidado:hover { transform: translateY(-8px); }
+  .card-cuidado .num {
+    width: 48px; height: 48px;
+    margin: 0 auto 16px;
+    background: linear-gradient(135deg, var(--dourado), var(--dourado-claro));
+    color: var(--vinho);
+    border-radius: 50%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-family: 'Playfair Display', serif;
+    font-weight: 700;
+    font-size: 1.4rem;
+  }
+  .card-cuidado h3 { color: var(--vinho); font-size: 1.25rem; margin-bottom: 10px; }
+  body.escuro .card-cuidado h3 { color: var(--dourado); }
+  .card-cuidado p { color: var(--texto-suave); font-size: 0.98rem; }
+
+  /* ===== FAQ ===== */
+  .faq { background: var(--fundo); }
+  .faq-lista { max-width: 760px; margin: 0 auto; display: flex; flex-direction: column; gap: 14px; }
+  .faq-item {
+    background: var(--fundo-card);
+    border-radius: 14px;
+    box-shadow: var(--sombra);
+    overflow: hidden;
+    border-left: 4px solid var(--dourado);
+  }
+  .faq-item summary {
+    padding: 22px 26px;
+    font-family: 'Playfair Display', serif;
+    font-size: 1.15rem;
+    font-weight: 600;
+    color: var(--vinho);
+    cursor: pointer;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    list-style: none;
+    transition: var(--transicao);
+  }
+  body.escuro .faq-item summary { color: var(--dourado); }
+  .faq-item summary::-webkit-details-marker { display: none; }
+  .faq-item summary::after {
+    content: "+";
+    font-size: 1.8rem;
+    color: var(--dourado);
+    transition: var(--transicao);
+    line-height: 1;
+  }
+  .faq-item[open] summary::after { transform: rotate(45deg); }
+  .faq-item summary:hover { background: rgba(201,168,76,0.07); }
+  .faq-resposta { padding: 0 26px 22px; color: var(--texto-suave); }
+
+  /* ===== NEWSLETTER ===== */
+  .newsletter { background: var(--fundo); }
+  .newsletter-box {
+    max-width: 720px;
+    margin: 0 auto;
+    background: linear-gradient(135deg, var(--vinho) 0%, #4a0a12 100%);
+    border-radius: 24px;
+    padding: 50px 40px;
+    text-align: center;
+    color: var(--texto-claro);
+    position: relative;
+    overflow: hidden;
+    border: 1px solid rgba(201,168,76,0.3);
+  }
+  .newsletter-box h2 { color: var(--dourado); font-size: clamp(1.6rem, 4vw, 2.2rem); margin-bottom: 12px; }
+  .newsletter-box p { color: rgba(255,255,255,0.88); margin-bottom: 28px; font-weight: 300; }
+  .newsletter-form { display: flex; gap: 12px; max-width: 480px; margin: 0 auto; flex-wrap: wrap; }
+  .newsletter-form input {
+    flex: 1;
+    min-width: 200px;
+    padding: 16px 22px;
+    border-radius: 50px;
+    border: 2px solid rgba(201,168,76,0.4);
+    background: rgba(255,255,255,0.1);
+    color: #fff;
+    font-family: 'Lato', sans-serif;
+    font-size: 1rem;
+    outline: none;
+    transition: var(--transicao);
+  }
+  .newsletter-form input::placeholder { color: rgba(255,255,255,0.6); }
+  .newsletter-form input:focus { border-color: var(--dourado); background: rgba(255,255,255,0.15); }
+  .newsletter-ok { color: var(--dourado-claro); margin-top: 18px; font-weight: 700; display: none; }
+
+  /* ===== CONTATO ===== */
+  .contato {
+    background:
+      radial-gradient(circle at 10% 90%, rgba(201,168,76,0.12) 0%, transparent 45%),
+      linear-gradient(135deg, var(--vinho) 0%, #4a0a12 100%);
+    color: var(--texto-claro);
+  }
+  .contato .titulo-secao { color: var(--dourado); }
+  .grid-contato {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 50px;
+    align-items: stretch;
+    margin-bottom: 34px;
+  }
+  .info-contato { display: flex; flex-direction: column; gap: 22px; justify-content: center; }
+  .info-item {
+    display: flex;
+    align-items: flex-start;
+    gap: 16px;
+  }
+  .info-item .ico {
+    font-size: 1.6rem;
+    background: rgba(201,168,76,0.2);
+    width: 52px; height: 52px;
+    min-width: 52px;
+    border-radius: 50%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    border: 1px solid var(--dourado);
+  }
+  .info-item h4 { color: var(--dourado); font-size: 1.1rem; margin-bottom: 2px; }
+  .info-item p, .info-item a { color: rgba(255,255,255,0.9); font-size: 1rem; }
+  .info-item a:hover { color: var(--dourado); text-decoration: underline; }
+  .mapa {
+    border-radius: 18px;
+    overflow: hidden;
+    box-shadow: 0 14px 35px rgba(0,0,0,0.4);
+    min-height: 340px;
+    border: 3px solid var(--dourado);
+  }
+  .mapa iframe { width: 100%; height: 100%; min-height: 340px; border: 0; }
+  .pagamento-botoes {
+    display: flex;
+    gap: 14px;
+    justify-content: center;
+    flex-wrap: wrap;
+    margin-bottom: 30px;
+  }
+  .btn-extra {
+    background: rgba(255,255,255,0.1);
+    border: 1px solid var(--dourado);
+    color: var(--dourado);
+    padding: 12px 24px;
+    border-radius: 50px;
+    font-weight: 700;
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    transition: var(--transicao);
+    font-size: 0.95rem;
+  }
+  .btn-extra:hover { background: var(--dourado); color: var(--vinho); transform: translateY(-3px); }
+  .contato-cta { text-align: center; }
+
+  /* ===== RODAPÉ ===== */
+  footer {
+    background: var(--rodape);
+    color: rgba(255,255,255,0.8);
+    padding: 60px 0 30px;
+    text-align: center;
+  }
+  .footer-logo {
+    font-family: 'Playfair Display', serif;
+    font-size: 2rem;
+    color: var(--dourado);
+    margin-bottom: 8px;
+  }
+  .footer-logo span { color: #fff; }
+  .footer-links {
+    display: flex;
+    gap: 30px;
+    justify-content: center;
+    margin: 24px 0;
+    flex-wrap: wrap;
+  }
+  .footer-links a {
+    color: rgba(255,255,255,0.8);
+    transition: var(--transicao);
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+  }
+  .footer-links a:hover { color: var(--dourado); }
+  .footer-divisor {
+    width: 100%;
+    max-width: 400px;
+    height: 1px;
+    background: linear-gradient(90deg, transparent, rgba(201,168,76,0.4), transparent);
+    margin: 24px auto;
+  }
+  .selos-seguranca {
+    display: flex;
+    gap: 14px;
+    justify-content: center;
+    flex-wrap: wrap;
+    margin: 26px 0 4px;
+  }
+  .selo-seg {
+    display: inline-flex;
+    align-items: center;
+    gap: 7px;
+    background: rgba(201,168,76,0.08);
+    border: 1px solid rgba(201,168,76,0.3);
+    color: rgba(255,255,255,0.85);
+    padding: 9px 18px;
+    border-radius: 50px;
+    font-size: 0.85rem;
+    font-weight: 700;
+  }
+  .selo-seg .s-ico { color: var(--dourado); font-size: 1rem; }
+  .footer-copy { font-size: 0.9rem; color: rgba(255,255,255,0.5); }
+  .footer-frase {
+    font-family: 'Playfair Display', serif;
+    font-style: italic;
+    color: var(--dourado);
+    font-size: 1.2rem;
+    margin-top: 16px;
+  }
+
+  /* ===== BOTÃO FLUTUANTE WHATSAPP ===== */
+  .whatsapp-flutuante {
+    position: fixed;
+    bottom: 24px; right: 24px;
+    background: var(--whatsapp);
+    color: #fff;
+    padding: 14px 22px;
+    border-radius: 50px;
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    font-weight: 700;
+    box-shadow: 0 8px 25px rgba(37, 211, 102, 0.5);
+    z-index: 999;
+    transition: var(--transicao);
+    animation: pulseWhats 2.5s infinite;
+  }
+  .whatsapp-flutuante:hover { transform: scale(1.08); }
+  .whatsapp-flutuante .wa-icone { font-size: 1.5rem; }
+  @keyframes pulseWhats {
+    0% { box-shadow: 0 8px 25px rgba(37, 211, 102, 0.5); }
+    50% { box-shadow: 0 8px 25px rgba(37, 211, 102, 0.5), 0 0 0 12px rgba(37, 211, 102, 0); }
+    100% { box-shadow: 0 8px 25px rgba(37, 211, 102, 0.5); }
+  }
+
+  /* ===== VOLTAR AO TOPO ===== */
+  .topo-btn {
+    position: fixed;
+    bottom: 24px; left: 24px;
+    width: 48px; height: 48px;
+    border-radius: 50%;
+    background: var(--vinho);
+    color: var(--dourado);
+    border: 1px solid var(--dourado);
+    font-size: 1.3rem;
+    cursor: pointer;
+    z-index: 998;
+    opacity: 0;
+    visibility: hidden;
+    transition: var(--transicao);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+  }
+  .topo-btn.visivel { opacity: 1; visibility: visible; }
+  .topo-btn:hover { background: var(--dourado); color: var(--vinho); transform: translateY(-4px); }
+
+  /* ===== ANIMAÇÕES DE ENTRADA ===== */
+  .reveal {
+    opacity: 0;
+    transform: translateY(40px);
+    transition: opacity 0.8s ease, transform 0.8s ease;
+  }
+  .reveal.visivel { opacity: 1; transform: translateY(0); }
+  .reveal-delay-1 { transition-delay: 0.1s; }
+  .reveal-delay-2 { transition-delay: 0.2s; }
+  .reveal-delay-3 { transition-delay: 0.3s; }
+  .reveal-delay-4 { transition-delay: 0.4s; }
+  .reveal-delay-5 { transition-delay: 0.5s; }
+
+  /* ===== RESPONSIVO ===== */
+  @media (max-width: 900px) {
+    .grid-categorias, .grid-produtos, .grid-depoimentos { grid-template-columns: repeat(2, 1fr); }
+    .diferenciais, .grid-cuidados { grid-template-columns: 1fr; gap: 20px; }
+    .grid-contato, .peca-mes-grid { grid-template-columns: 1fr; }
+    .grid-galeria { grid-template-columns: repeat(3, 1fr); }
+    .peca-mes-foto { height: 300px; }
+  }
+  @media (max-width: 768px) {
+    section { padding: 60px 0; }
+    .menu-toggle { display: flex; }
+    .nav-links {
+      position: fixed;
+      top: 0; right: -100%;
+      width: 75%;
+      max-width: 320px;
+      height: 100vh;
+      background: var(--vinho);
+      flex-direction: column;
+      justify-content: center;
+      gap: 36px;
+      transition: right 0.4s ease;
+      box-shadow: -10px 0 40px rgba(0,0,0,0.4);
+    }
+    .nav-links.aberto { right: 0; }
+    .nav-links a { font-size: 1.2rem; }
+    .menu-toggle.ativo span:nth-child(1) { transform: translateY(8px) rotate(45deg); }
+    .menu-toggle.ativo span:nth-child(2) { opacity: 0; }
+    .menu-toggle.ativo span:nth-child(3) { transform: translateY(-8px) rotate(-45deg); }
+    .hero-botoes { flex-direction: column; align-items: center; }
+    .hero-botoes .btn { width: 100%; max-width: 320px; justify-content: center; }
+    .whatsapp-flutuante span.wa-texto { display: none; }
+    .whatsapp-flutuante { padding: 16px; }
+    .promo-bar { font-size: 0.8rem; padding: 8px 30px; }
+  }
+  @media (max-width: 560px) {
+    .grid-categorias, .grid-produtos, .grid-depoimentos { grid-template-columns: 1fr; }
+    .grid-galeria { grid-template-columns: repeat(2, 1fr); }
+    .quiz-box, .newsletter-box { padding: 36px 24px; }
+  }
+
+  /* ===== LOGO (símbolo original + texto) ===== */
+  .nav-simbolo { height: 42px; width: auto; display: block; }
+  .nav-marca { font-family: 'Playfair Display', serif; font-weight: 700; font-size: 1.4rem; color: var(--texto-claro); letter-spacing: 1px; }
+  .hero-marca { display: flex; flex-direction: column; align-items: center; margin-bottom: 22px; }
+  .hero-simbolo { width: min(130px, 26vw); height: auto; display: block; margin-bottom: 10px; filter: drop-shadow(0 8px 20px rgba(0,0,0,0.35)); }
+  .hero-nome {
+    font-family: 'Playfair Display', serif;
+    font-size: clamp(2.6rem, 8vw, 4.4rem);
+    color: var(--texto-claro);
+    font-weight: 700;
+    letter-spacing: 2px;
+    line-height: 1;
+    margin: 0;
+  }
+  .hero-acessorios {
+    font-family: 'Lato', sans-serif;
+    text-transform: uppercase;
+    letter-spacing: 0.5em;
+    font-size: clamp(0.8rem, 2vw, 1.15rem);
+    color: var(--dourado);
+    margin-top: 8px;
+    padding-left: 0.5em;
+  }
+  @media (max-width: 768px) {
+    .nav-simbolo { height: 34px; }
+    .nav-marca { font-size: 1.2rem; }
+    .hero-marca { margin-bottom: 16px; }
+  }
+  .loader-brasao img { height: 96px; width: auto; display: block; }
+  .simbolo-inline { height: 22px; width: auto; vertical-align: middle; margin: 0 4px; display: inline-block; }
+  .simbolo-inline-sm { height: 15px; width: auto; vertical-align: -2px; margin-right: 5px; display: inline-block; }
+</style>
+</head>
+<body>
+
+<!-- ===== TELA DE CARREGAMENTO ===== -->
+<div class="loader" id="loader">
+  <div class="loader-brasao"><img src="simbolo-feliz.png" alt=""></div>
+  <div class="loader-nome">Fé Liz Acessórios</div>
+  <div class="loader-barra"></div>
+</div>
+
+<!-- ===== TOPO FIXO: PROMO + NAVBAR ===== -->
+<div class="topo-fixo">
+  <div class="promo-bar" id="promoBar">
+    <span class="promo-item ativo">🚚 Frete grátis nas compras acima de R$150</span>
+    <span class="promo-item">💳 Parcele em até 3x sem juros</span>
+    <span class="promo-item"><img src="simbolo-feliz.png" alt="" class="simbolo-inline-sm">Novidades toda semana — siga @felizacessorios</span>
+  </div>
+  <nav class="navbar">
+    <div class="container">
+      <a href="#hero" class="nav-logo"><img src="simbolo-feliz.png" alt="Fé Liz Acessórios" class="nav-simbolo"><span class="nav-marca">Fé Liz</span></a>
+      <div class="nav-direita">
+        <ul class="nav-links" id="navLinks">
+          <li><a href="#categorias">Categorias</a></li>
+          <li><a href="#vitrine">Vitrine</a></li>
+          <li><a href="#quiz">Quiz</a></li>
+          <li><a href="#faq">Dúvidas</a></li>
+          <li><a href="#sobre">Quem Somos</a></li>
+          <li><a href="#contato">Contato</a></li>
+        </ul>
+        <button class="modo-toggle" id="modoToggle" aria-label="Alternar modo claro/escuro" title="Modo claro/escuro">🌙</button>
+        <button class="menu-toggle" id="menuToggle" aria-label="Abrir menu">
+          <span></span><span></span><span></span>
+        </button>
+      </div>
+    </div>
+  </nav>
+</div>
+
+<!-- ===== HERO ===== -->
+<header class="hero" id="hero">
+  <canvas id="particulas"></canvas>
+  <div class="container hero-conteudo">
+    <div class="hero-marca reveal">
+      <img src="simbolo-feliz.png" alt="Fé Liz Acessórios" class="hero-simbolo">
+      <h1 class="hero-nome">Fé Liz</h1>
+      <span class="hero-acessorios">Acessórios</span>
+    </div>
+    <p class="hero-slogan reveal reveal-delay-1">"Você entra linda e sai MARAVILHOSA!"</p>
+    <p class="hero-sub reveal reveal-delay-2">Semijoias, Makes e Acessórios para realçar a beleza que já existe em você!</p>
+    <div class="hero-selos reveal reveal-delay-2">
+      <span class="selo">⭐ 4.000+ clientes</span>
+      <span class="selo">🚚 Enviamos pro Brasil todo</span>
+    </div>
+    <div class="hero-botoes reveal reveal-delay-3">
+      <a href="https://wa.me/5538998104486" target="_blank" rel="noopener" class="btn btn-dourado btn-grande">🛒 Comprar pelo WhatsApp</a>
+      <a href="https://instagram.com/felizacessorios" target="_blank" rel="noopener" class="btn btn-outline btn-grande">📸 Ver no Instagram</a>
+    </div>
+  </div>
+  <a href="#sobre" class="scroll-indicador" aria-label="Rolar para baixo">⌄</a>
+</header>
+
+<!-- ===== CATEGORIAS ===== -->
+<section class="categorias" id="categorias">
+  <div class="container">
+    <div class="ornamento reveal"></div>
+    <h2 class="titulo-secao reveal">O que você encontra aqui</h2>
+    <p class="subtitulo-secao reveal reveal-delay-1">Uma seleção completa para realçar a sua beleza</p>
+    <div class="grid-categorias">
+      <div class="card-categoria reveal reveal-delay-1">
+        <span class="emoji">💍</span>
+        <h3>Semijoias</h3>
+        <p>Acessórios Banhados e Folheados: Durabilidade e Brilho!</p>
+      </div>
+      <div class="card-categoria reveal reveal-delay-2">
+        <span class="emoji">👂</span>
+        <h3>Brincos</h3>
+        <p>Do básico ao MAX, para todo estilo</p>
+      </div>
+      <div class="card-categoria reveal reveal-delay-3">
+        <span class="emoji">💎</span>
+        <h3>Colares &amp; Chokers</h3>
+        <p>Peças que transformam qualquer look</p>
+      </div>
+      <div class="card-categoria reveal reveal-delay-1">
+        <span class="emoji">💄</span>
+        <h3>Maquiagem</h3>
+        <p>Maquiagens de primeira linha!</p>
+      </div>
+      <div class="card-categoria reveal reveal-delay-3">
+        <span class="emoji">👶</span>
+        <h3>Kids</h3>
+        <p>Acessórios para deixar seu baby MARAVILHOSO!</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ===== PEÇA DO MÊS ===== -->
+<section class="peca-mes" id="peca-mes">
+  <div class="container">
+    <div class="peca-mes-grid">
+      <div class="peca-mes-foto reveal">Foto da peça do mês</div>
+      <div class="reveal reveal-delay-1">
+        <h2>Conjunto Brilho Real</h2>
+        <p>Colar + brinco em banho de ouro 18k que combinam com qualquer look — do dia a dia ao look de festa. A peça mais pedida deste mês!</p>
+        <div class="cupom">
+          <span>Cupom exclusivo do site</span>
+          <strong>FELIZ10</strong>
+        </div>
+        <div class="cupom-timer">⏳ Acaba em <span id="contador">--:--:--</span></div>
+        <div>
+          <a href="https://wa.me/5538998104486?text=Oi!%20Quero%20a%20pe%C3%A7a%20do%20m%C3%AAs%20com%20o%20cupom%20FELIZ10%20%E2%9C%A8" target="_blank" rel="noopener" class="btn btn-dourado btn-grande">Quero com 10% off 💬</a>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ===== VITRINE ===== -->
+<section class="vitrine" id="vitrine">
+  <div class="container">
+    <div class="ornamento reveal"></div>
+    <h2 class="titulo-secao reveal">Peças que estão fazendo sucesso</h2>
+    <p class="subtitulo-secao reveal reveal-delay-1">Clique em qualquer peça para perguntar no WhatsApp</p>
+    <div class="grid-produtos">
+      <div class="card-produto reveal reveal-delay-1">
+        <div class="produto-foto"><span class="produto-tag vermelho">🔥 Mais vendido</span>Foto do produto</div>
+        <div class="produto-info">
+          <h3>Colar Solitário</h3>
+          <a href="https://wa.me/5538998104486?text=Oi!%20Tenho%20interesse%20no%20Colar%20Solit%C3%A1rio%20%F0%9F%92%8D" target="_blank" rel="noopener" class="btn btn-dourado">Quero esse! 💬</a>
+        </div>
+      </div>
+      <div class="card-produto reveal reveal-delay-2">
+        <div class="produto-foto">Foto do produto</div>
+        <div class="produto-info">
+          <h3>Brinco Coração</h3>
+          <a href="https://wa.me/5538998104486?text=Oi!%20Tenho%20interesse%20no%20Brinco%20Cora%C3%A7%C3%A3o%20%F0%9F%92%8D" target="_blank" rel="noopener" class="btn btn-dourado">Quero esse! 💬</a>
+        </div>
+      </div>
+      <div class="card-produto reveal reveal-delay-3">
+        <div class="produto-foto"><span class="produto-tag">⏳ Últimas unidades</span>Foto do produto</div>
+        <div class="produto-info">
+          <h3>Relógio Dourado</h3>
+          <a href="https://wa.me/5538998104486?text=Oi!%20Tenho%20interesse%20no%20Rel%C3%B3gio%20Dourado%20%F0%9F%92%8D" target="_blank" rel="noopener" class="btn btn-dourado">Quero esse! 💬</a>
+        </div>
+      </div>
+      <div class="card-produto reveal reveal-delay-1">
+        <div class="produto-foto">Foto do produto</div>
+        <div class="produto-info">
+          <h3>Anel Zircônia</h3>
+          <a href="https://wa.me/5538998104486?text=Oi!%20Tenho%20interesse%20no%20Anel%20Zirc%C3%B4nia%20%F0%9F%92%8D" target="_blank" rel="noopener" class="btn btn-dourado">Quero esse! 💬</a>
+        </div>
+      </div>
+      <div class="card-produto reveal reveal-delay-2">
+        <div class="produto-foto">Foto do produto</div>
+        <div class="produto-info">
+          <h3>Pulseira Delicada</h3>
+          <a href="https://wa.me/5538998104486?text=Oi!%20Tenho%20interesse%20na%20Pulseira%20Delicada%20%F0%9F%92%8D" target="_blank" rel="noopener" class="btn btn-dourado">Quero esse! 💬</a>
+        </div>
+      </div>
+      <div class="card-produto reveal reveal-delay-3">
+        <div class="produto-foto"><span class="produto-tag verde">✨ Novidade</span>Foto do produto</div>
+        <div class="produto-info">
+          <h3>Paleta de Sombras</h3>
+          <a href="https://wa.me/5538998104486?text=Oi!%20Tenho%20interesse%20na%20Paleta%20de%20Sombras%20%F0%9F%92%8D" target="_blank" rel="noopener" class="btn btn-dourado">Quero esse! 💬</a>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ===== GALERIA INSTAGRAM ===== -->
+<section class="galeria" id="galeria">
+  <div class="container">
+    <div class="ornamento reveal"></div>
+    <h2 class="titulo-secao reveal">Direto do nosso Instagram 📸</h2>
+    <p class="subtitulo-secao reveal reveal-delay-1">Acompanhe as novidades, looks e provador em @felizacessorios</p>
+    <div class="grid-galeria">
+      <a href="https://instagram.com/felizacessorios" target="_blank" rel="noopener" class="foto-insta reveal reveal-delay-1"></a>
+      <a href="https://instagram.com/felizacessorios" target="_blank" rel="noopener" class="foto-insta reveal reveal-delay-1"></a>
+      <a href="https://instagram.com/felizacessorios" target="_blank" rel="noopener" class="foto-insta reveal reveal-delay-2"></a>
+      <a href="https://instagram.com/felizacessorios" target="_blank" rel="noopener" class="foto-insta reveal reveal-delay-2"></a>
+      <a href="https://instagram.com/felizacessorios" target="_blank" rel="noopener" class="foto-insta reveal reveal-delay-1"></a>
+      <a href="https://instagram.com/felizacessorios" target="_blank" rel="noopener" class="foto-insta reveal reveal-delay-2"></a>
+      <a href="https://instagram.com/felizacessorios" target="_blank" rel="noopener" class="foto-insta reveal reveal-delay-3"></a>
+      <a href="https://instagram.com/felizacessorios" target="_blank" rel="noopener" class="foto-insta reveal reveal-delay-3"></a>
+    </div>
+    <div class="galeria-cta reveal">
+      <a href="https://instagram.com/felizacessorios" target="_blank" rel="noopener" class="btn btn-outline" style="color:var(--vinho);border-color:var(--vinho);">📸 Seguir no Instagram</a>
+    </div>
+  </div>
+</section>
+
+<!-- ===== QUIZ ===== -->
+<section class="quiz" id="quiz">
+  <div class="container">
+    <div class="ornamento reveal"></div>
+    <h2 class="titulo-secao reveal">Descubra o seu estilo ✨</h2>
+    <p class="subtitulo-secao reveal reveal-delay-1">Responda 3 perguntinhas e veja quais peças mais combinam com você</p>
+    <div class="quiz-box reveal reveal-delay-1">
+      <div class="quiz-perguntas" id="quizPerguntas">
+        <div class="quiz-progresso" id="quizProgresso">Pergunta 1 de 3</div>
+        <div class="quiz-pergunta" id="quizPergunta"></div>
+      </div>
+      <div class="quiz-resultado" id="quizResultado">
+        <div class="emoji-result" id="resEmoji">💎</div>
+        <h3 id="resTitulo"></h3>
+        <p id="resTexto"></p>
+        <a href="#" target="_blank" rel="noopener" class="btn btn-dourado btn-grande" id="resBotao">Ver minhas peças 💬</a>
+        <div><button class="quiz-refazer" id="quizRefazer">↻ Refazer o quiz</button></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ===== CUIDADOS COM A SEMIJOIA ===== -->
+<section class="cuidados" id="cuidados">
+  <div class="container">
+    <div class="ornamento reveal"></div>
+    <h2 class="titulo-secao reveal">Como cuidar da sua semijoia 💛</h2>
+    <p class="subtitulo-secao reveal reveal-delay-1">Dicas simples para suas peças durarem muito mais e manterem o brilho</p>
+    <div class="grid-cuidados">
+      <div class="card-cuidado reveal reveal-delay-1">
+        <div class="num">1</div>
+        <h3>Perfume e produtos por último</h3>
+        <p>Coloque a peça só depois de passar perfume, creme e maquiagem. O álcool e os químicos desgastam o banho de ouro.</p>
+      </div>
+      <div class="card-cuidado reveal reveal-delay-2">
+        <div class="num">2</div>
+        <h3>Tire para dormir e tomar banho</h3>
+        <p>O maior inimigo do acessório não é a água, mas os produtos químicos que usamos no banho, o suor, cloro, produtos de limpeza, e outros. Evite usar na academia, na praia e na piscina para preservar o brilho.</p>
+      </div>
+      <div class="card-cuidado reveal reveal-delay-3">
+        <div class="num">3</div>
+        <h3>Guarde separadinho</h3>
+        <p>Guarde cada peça em um saquinho ou flanela individual, longe da umidade, para não oxidar sua peça.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ===== FAQ ===== -->
+<section class="faq" id="faq">
+  <div class="container">
+    <div class="ornamento reveal"></div>
+    <h2 class="titulo-secao reveal">Perguntas Frequentes</h2>
+    <p class="subtitulo-secao reveal reveal-delay-1">Tudo que você precisa saber antes de comprar</p>
+    <div class="faq-lista">
+      <details class="faq-item reveal reveal-delay-1">
+        <summary>Como faço para comprar?</summary>
+        <div class="faq-resposta">É só clicar em qualquer botão de WhatsApp do site ou chamar a gente no @felizacessorios. Você escolhe a peça, a gente combina o pagamento e o envio. Simples assim!</div>
+      </details>
+      <details class="faq-item reveal reveal-delay-1">
+        <summary>Quais formas de pagamento vocês aceitam?</summary>
+        <div class="faq-resposta">Aceitamos Pix, dinheiro e cartão de crédito (parcelamos em até 3x sem juros). Na loja física também temos débito.</div>
+      </details>
+      <details class="faq-item reveal reveal-delay-2">
+        <summary>Vocês entregam para todo o Brasil?</summary>
+        <div class="faq-resposta">Sim! Enviamos via Correios para todo o Brasil. Em Turmalina e região fazemos entrega local. O prazo e o frete a gente combina pelo WhatsApp.</div>
+      </details>
+      <details class="faq-item reveal reveal-delay-2">
+        <summary>As semijoias têm garantia?</summary>
+        <div class="faq-resposta">Sim! Nossa linha de semijoia banhada tem garantia contra defeito do banho. Com os cuidados certos (evitar produtos químicos, perfume, água e suor) elas duram bastante e mantêm o brilho.</div>
+      </details>
+      <details class="faq-item reveal reveal-delay-3">
+        <summary>Posso ver a peça pessoalmente?</summary>
+        <div class="faq-resposta">Claro! Te esperamos na nossa loja na Praça da Matriz, 168 – Centro de Turmalina/MG, de segunda a sexta, das 8h às 18h, e aos sábados, de 8h às 13h.</div>
+      </details>
+    </div>
+  </div>
+</section>
+
+<!-- ===== SOBRE / QUEM SOMOS ===== -->
+<section class="sobre" id="sobre">
+  <div class="container">
+    <div class="ornamento reveal"></div>
+    <h2 class="titulo-secao reveal">Quem Somos</h2>
+    <p class="sobre-texto reveal reveal-delay-1">
+      A <strong>Fé Liz Acessórios</strong> nasceu com um propósito: fazer cada mulher se sentir linda, poderosa e especial.
+      Aqui você encontra semijoias de qualidade, maquiagens e acessórios cuidadosamente selecionados para realçar sua
+      beleza única. Atendemos presencialmente em Turmalina/MG e também pelo WhatsApp para todo o Brasil.
+    </p>
+    <div class="diferenciais">
+      <div class="diferencial reveal reveal-delay-1">
+        <div class="icone">✅</div>
+        <h4>Qualidade Garantida</h4>
+        <p>Peças selecionadas que duram e brilham de verdade.</p>
+      </div>
+      <div class="diferencial reveal reveal-delay-2">
+        <div class="icone">🚚</div>
+        <h4>Enviamos para todo Brasil</h4>
+        <p>Receba suas peças favoritas onde você estiver.</p>
+      </div>
+      <div class="diferencial reveal reveal-delay-3">
+        <div class="icone">💬</div>
+        <h4>Atendimento pelo WhatsApp</h4>
+        <p>Tire dúvidas e compre com toda a comodidade.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ===== CONTATO ===== -->
+<section class="contato" id="contato">
+  <div class="container">
+    <div class="ornamento reveal"></div>
+    <h2 class="titulo-secao reveal">Fale com a gente ou nos visite!</h2>
+    <div class="grid-contato">
+      <div class="info-contato reveal reveal-delay-1">
+        <div class="info-item">
+          <span class="ico">💬</span>
+          <div>
+            <h4>WhatsApp</h4>
+            <a href="https://wa.me/5538998104486" target="_blank" rel="noopener">(38) 99810-4486 — Clique e converse</a>
+          </div>
+        </div>
+        <div class="info-item">
+          <span class="ico">📸</span>
+          <div>
+            <h4>Instagram</h4>
+            <a href="https://instagram.com/felizacessorios" target="_blank" rel="noopener">@felizacessorios</a>
+          </div>
+        </div>
+        <div class="info-item">
+          <span class="ico">📍</span>
+          <div>
+            <h4>Endereço</h4>
+            <p>Praça da Matriz, 168 – Centro<br>Turmalina/MG – CEP 39660-000</p>
+          </div>
+        </div>
+        <div class="info-item">
+          <span class="ico">🕐</span>
+          <div>
+            <h4>Horário de Funcionamento</h4>
+            <p>Seg a Sex: 8h às 18h<br>Sábado: 8h às 13h</p>
+          </div>
+        </div>
+      </div>
+      <div class="mapa reveal reveal-delay-2">
+        <iframe
+          src="https://www.google.com/maps?q=Pra%C3%A7a%20da%20Matriz%2C%20168%2C%20Turmalina%2C%20MG&output=embed"
+          loading="lazy"
+          referrerpolicy="no-referrer-when-downgrade"
+          title="Localização Fé Liz Acessórios"></iframe>
+      </div>
+    </div>
+    <div class="pagamento-botoes reveal">
+      <a href="https://www.google.com/maps/dir/?api=1&destination=Pra%C3%A7a%20da%20Matriz%2C%20168%2C%20Turmalina%2C%20MG" target="_blank" rel="noopener" class="btn-extra">📍 Como chegar</a>
+      <a href="https://wa.me/5538998104486?text=Oi!%20Quero%20pagar%20com%20Pix" target="_blank" rel="noopener" class="btn-extra">💠 Pagar com Pix</a>
+      <a href="https://www.google.com/search?q=F%C3%A9+Liz+Acess%C3%B3rios+Turmalina" target="_blank" rel="noopener" class="btn-extra">⭐ Avaliações no Google</a>
+    </div>
+    <div class="contato-cta reveal">
+      <a href="https://wa.me/5538998104486" target="_blank" rel="noopener" class="btn btn-dourado btn-grande">💬 Chamar no WhatsApp agora</a>
+    </div>
+  </div>
+</section>
+
+<!-- ===== RODAPÉ ===== -->
+<footer>
+  <div class="container">
+    <div class="footer-logo">Fé <img src="simbolo-feliz.png" alt="" class="simbolo-inline"> Liz Acessórios</div>
+    <p>Semijoias, Maquiagem e Acessórios em geral</p>
+    <div class="selos-seguranca">
+      <span class="selo-seg"><span class="s-ico">🔒</span> Compra segura</span>
+      <span class="selo-seg"><span class="s-ico">✅</span> Atendimento humano</span>
+    </div>
+    <div class="footer-links">
+      <a href="https://instagram.com/felizacessorios" target="_blank" rel="noopener">📸 Instagram</a>
+      <a href="https://wa.me/5538998104486" target="_blank" rel="noopener">💬 WhatsApp</a>
+      <a href="https://www.google.com/maps?q=Pra%C3%A7a%20da%20Matriz%2C%20168%2C%20Turmalina%2C%20MG" target="_blank" rel="noopener">📍 Praça da Matriz, 168 – Turmalina/MG</a>
+    </div>
+    <div class="footer-divisor"></div>
+    <p class="footer-copy">© 2025 Fé Liz Acessórios — Todos os direitos reservados</p>
+    <p class="footer-frase">Você entra linda e sai MARAVILHOSA! <img src="simbolo-feliz.png" alt="" class="simbolo-inline-sm"></p>
+  </div>
+</footer>
+
+<!-- ===== BOTÕES FLUTUANTES ===== -->
+<a href="https://wa.me/5538998104486" target="_blank" rel="noopener" class="whatsapp-flutuante" aria-label="Fale conosco no WhatsApp">
+  <span class="wa-icone">💬</span>
+  <span class="wa-texto">Fale conosco</span>
+</a>
+<button class="topo-btn" id="topoBtn" aria-label="Voltar ao topo">↑</button>
+
+<script>
+  /* ===== TELA DE CARREGAMENTO ===== */
+  window.addEventListener('load', () => {
+    setTimeout(() => document.getElementById('loader').classList.add('sumiu'), 600);
+  });
+
+  /* ===== MENU MOBILE ===== */
+  const menuToggle = document.getElementById('menuToggle');
+  const navLinks = document.getElementById('navLinks');
+  menuToggle.addEventListener('click', () => {
+    navLinks.classList.toggle('aberto');
+    menuToggle.classList.toggle('ativo');
+  });
+  navLinks.querySelectorAll('a').forEach(link => {
+    link.addEventListener('click', () => {
+      navLinks.classList.remove('aberto');
+      menuToggle.classList.remove('ativo');
+    });
+  });
+
+  /* ===== MODO ESCURO (com memória) ===== */
+  const modoToggle = document.getElementById('modoToggle');
+  function aplicarModo(escuro) {
+    document.body.classList.toggle('escuro', escuro);
+    modoToggle.textContent = escuro ? '☀️' : '🌙';
+    modoToggle.title = escuro ? 'Mudar para modo claro' : 'Mudar para modo escuro';
+  }
+  // Carrega a preferência salva (se houver)
+  try {
+    if (localStorage.getItem('feliz-modo') === 'escuro') aplicarModo(true);
+  } catch (e) {}
+  modoToggle.addEventListener('click', () => {
+    const escuro = !document.body.classList.contains('escuro');
+    aplicarModo(escuro);
+    try { localStorage.setItem('feliz-modo', escuro ? 'escuro' : 'claro'); } catch (e) {}
+  });
+
+  /* ===== BANNER PROMO ROTATIVO ===== */
+  const promoItens = document.querySelectorAll('.promo-item');
+  let promoAtual = 0;
+  setInterval(() => {
+    promoItens[promoAtual].classList.remove('ativo');
+    promoAtual = (promoAtual + 1) % promoItens.length;
+    promoItens[promoAtual].classList.add('ativo');
+  }, 3500);
+
+  /* ===== BOTÃO VOLTAR AO TOPO ===== */
+  const topoBtn = document.getElementById('topoBtn');
+  window.addEventListener('scroll', () => {
+    topoBtn.classList.toggle('visivel', window.scrollY > 600);
+  });
+  topoBtn.addEventListener('click', () => window.scrollTo({ top: 0, behavior: 'smooth' }));
+
+  /* ===== CRONÔMETRO DO CUPOM (conta até a meia-noite) ===== */
+  const elContador = document.getElementById('contador');
+  function atualizarContador() {
+    const agora = new Date();
+    const fim = new Date(agora.getFullYear(), agora.getMonth(), agora.getDate() + 1, 0, 0, 0);
+    let restante = Math.floor((fim - agora) / 1000);
+    const h = String(Math.floor(restante / 3600)).padStart(2, '0');
+    const m = String(Math.floor((restante % 3600) / 60)).padStart(2, '0');
+    const s = String(restante % 60).padStart(2, '0');
+    if (elContador) elContador.textContent = `${h}:${m}:${s}`;
+  }
+  atualizarContador();
+  setInterval(atualizarContador, 1000);
+
+  /* ===== QUIZ "DESCUBRA SEU ESTILO" ===== */
+  const perguntas = [
+    {
+      q: 'Como você gosta de se arrumar no dia a dia?',
+      opcoes: ['Discreta e elegante', 'Romântica e delicada', 'Marcante e poderosa']
+    },
+    {
+      q: 'Qual peça não pode faltar na sua nécessaire?',
+      opcoes: ['Um relógio clássico', 'Brincos delicados', 'Um colar que chama atenção']
+    },
+    {
+      q: 'Qual ocasião mais combina com você?',
+      opcoes: ['Trabalho e reuniões', 'Um café com amigas', 'Festas e eventos']
+    }
+  ];
+  const resultados = {
+    A: { emoji: '👑', titulo: 'Estilo Clássico', texto: 'Você ama elegância atemporal! Semijoias discretas, relógios de aço e peças que combinam com tudo são a sua cara.', busca: 'Quero%20ver%20pe%C3%A7as%20do%20estilo%20Cl%C3%A1ssico%20%F0%9F%91%91' },
+    B: { emoji: '🌸', titulo: 'Estilo Romântico', texto: 'Delicadeza é o seu charme! Brincos pequenos, correntinhas finas e tons suaves vão combinar perfeitamente com você.', busca: 'Quero%20ver%20pe%C3%A7as%20do%20estilo%20Rom%C3%A2ntico%20%F0%9F%8C%B8' },
+    C: { emoji: '💃', titulo: 'Estilo Poderosa', texto: 'Você nasceu para brilhar! Colares statement, peças marcantes e acessórios que chamam atenção são o seu match.', busca: 'Quero%20ver%20pe%C3%A7as%20do%20estilo%20Poderosa%20%F0%9F%92%83' }
+  };
+  let perguntaAtual = 0;
+  const contagem = { A: 0, B: 0, C: 0 };
+  const letras = ['A', 'B', 'C'];
+
+  const elPergunta = document.getElementById('quizPergunta');
+  const elProgresso = document.getElementById('quizProgresso');
+  const elPerguntas = document.getElementById('quizPerguntas');
+  const elResultado = document.getElementById('quizResultado');
+
+  function mostrarPergunta() {
+    const p = perguntas[perguntaAtual];
+    elProgresso.textContent = `Pergunta ${perguntaAtual + 1} de ${perguntas.length}`;
+    let html = `<h3>${p.q}</h3><div class="quiz-opcoes">`;
+    p.opcoes.forEach((op, i) => {
+      html += `<button class="quiz-opcao" data-letra="${letras[i]}">${op}</button>`;
+    });
+    html += '</div>';
+    elPergunta.innerHTML = html;
+    elPergunta.querySelectorAll('.quiz-opcao').forEach(btn => {
+      btn.addEventListener('click', () => {
+        contagem[btn.dataset.letra]++;
+        perguntaAtual++;
+        if (perguntaAtual < perguntas.length) {
+          mostrarPergunta();
+        } else {
+          mostrarResultado();
+        }
+      });
+    });
+  }
+
+  function mostrarResultado() {
+    const vencedor = Object.keys(contagem).reduce((a, b) => contagem[a] >= contagem[b] ? a : b);
+    const r = resultados[vencedor];
+    document.getElementById('resEmoji').textContent = r.emoji;
+    document.getElementById('resTitulo').textContent = r.titulo;
+    document.getElementById('resTexto').textContent = r.texto;
+    document.getElementById('resBotao').href = `https://wa.me/5538998104486?text=Oi!%20Fiz%20o%20quiz%20e%20${r.busca}`;
+    elPerguntas.style.display = 'none';
+    elResultado.style.display = 'block';
+  }
+
+  document.getElementById('quizRefazer').addEventListener('click', () => {
+    perguntaAtual = 0;
+    contagem.A = contagem.B = contagem.C = 0;
+    elResultado.style.display = 'none';
+    elPerguntas.style.display = 'block';
+    mostrarPergunta();
+  });
+  mostrarPergunta();
+
+  /* ===== PARTÍCULAS DOURADAS NO HERO ===== */
+  const canvas = document.getElementById('particulas');
+  const ctx = canvas.getContext('2d');
+  let particulas = [];
+  function dimensionarCanvas() {
+    canvas.width = canvas.offsetWidth;
+    canvas.height = canvas.offsetHeight;
+  }
+  function criarParticulas() {
+    particulas = [];
+    const qtd = Math.min(60, Math.floor(canvas.width / 22));
+    for (let i = 0; i < qtd; i++) {
+      particulas.push({
+        x: Math.random() * canvas.width,
+        y: Math.random() * canvas.height,
+        r: Math.random() * 2 + 0.5,
+        vy: Math.random() * 0.5 + 0.15,
+        vx: (Math.random() - 0.5) * 0.3,
+        op: Math.random() * 0.6 + 0.2
+      });
+    }
+  }
+  function animarParticulas() {
+    ctx.clearRect(0, 0, canvas.width, canvas.height);
+    particulas.forEach(p => {
+      p.y -= p.vy;
+      p.x += p.vx;
+      if (p.y < -5) { p.y = canvas.height + 5; p.x = Math.random() * canvas.width; }
+      ctx.beginPath();
+      ctx.arc(p.x, p.y, p.r, 0, Math.PI * 2);
+      ctx.fillStyle = `rgba(201, 168, 76, ${p.op})`;
+      ctx.fill();
+    });
+    requestAnimationFrame(animarParticulas);
+  }
+  dimensionarCanvas();
+  criarParticulas();
+  animarParticulas();
+  window.addEventListener('resize', () => { dimensionarCanvas(); criarParticulas(); });
+
+  /* ===== ANIMAÇÕES AO ROLAR (Intersection Observer) ===== */
+  const observer = new IntersectionObserver((entries) => {
+    entries.forEach(entry => {
+      if (entry.isIntersecting) {
+        entry.target.classList.add('visivel');
+        observer.unobserve(entry.target);
+      }
+    });
+  }, { threshold: 0.12 });
+  document.querySelectorAll('.reveal').forEach(el => observer.observe(el));
+</script>
+
+</body>
+</html>
